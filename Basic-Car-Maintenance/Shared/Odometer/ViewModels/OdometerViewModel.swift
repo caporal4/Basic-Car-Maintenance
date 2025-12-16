@@ -104,6 +104,10 @@ class OdometerViewModel {
                 showEditErrorAlert = true
             }
         }
+        // View pulls odometer readings from filteredReadings. filteredReadings sorts readings, and since readings was never updated after the new odometer reading, the UI did not update. After the odomoter reading is updated, calling getOdometerReadings() updates the reading value, and therefore the filteredReadings value as well.
+        Task {
+            await getOdometerReadings()
+        }
     }
     
     func getVehicles() async {
